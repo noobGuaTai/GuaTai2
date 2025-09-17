@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>呱太 - 游戏作品集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --primary-hover-color: #0056b3;
+            --secondary-color: #6c757d;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+            --white: #ffffff;
+            --text-color: #333;
+            --gradient-start: #6dd5ed;
+            --gradient-end: #2193b0;
+        }
+
+        body {
+            font-family: 'Open Sans', 'Arial', 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--light-gray) 0%, #e9ecef 100%);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        header .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        header .contact-info a:hover {
+            color: var(--gradient-start);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2em;
+            margin: 40px 0 30px;
+            color: var(--dark-gray);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInCard 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInCard {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .project-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .project-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .project-card .img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .project-card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card h3 {
+            margin: 0 0 10px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            font-size: 1.4em;
+        }
+
+        .project-card p {
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        .project-card .tech-stack {
+            font-size: 0.85em;
+            color: var(--secondary-color);
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .project-card .tech-stack strong {
+            color: var(--dark-gray);
+        }
+
+        .project-card .tech-stack span {
+            background-color: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .project-card .project-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-card a.btn,
+        .project-card button.btn-video,
+        .project-card button.btn-gallery {
+            flex-grow: 1;
+            display: inline-block;
+            background: linear-gradient(to right, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-size 0.3s ease;
+            text-align: center;
+            background-size: 100% 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .project-card a.btn:hover,
+        .project-card button.btn-video:hover,
+        .project-card button.btn-gallery:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            background-size: 150% 150%;
+        }
+
+        .project-card a.btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .project-card a.btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #1c1c1c;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            font-size: 35px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            background: var(--dark-gray);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--white);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #videoPlayerContainer {
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            position: relative;
+            background-color: #000;
+        }
+
+        #videoPlayerContainer iframe,
+        #videoPlayerContainer video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: var(--dark-gray);
+            color: #aaa;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: var(--gradient-start);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .project-card .img-container {
+                height: 180px;
+            }
+        }
+
+        .prev,
+        .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev:hover,
+        .next:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        a {
+            text-decoration: none;
+            /* 移除下划线 */
+            color: lightskyblue;
+            /* 设置字体颜色为浅蓝色 */
+        }
+
+        /* 可以添加鼠标悬停时的样式 */
+        a:hover {
+            text-decoration: underline;
+            /* 鼠标悬停时显示下划线（可选） */
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>呱太</h1>
+            <p>游戏开发作品集</p>
+            <!-- <p><a href="张腾飞-游戏开发作品集.pptx" download>下载 游戏开发作品集 PPT展示</a></p> -->
+            <p class="contact-info">
+                邮箱: <a href="mailto:1352270353@qq.com">1352270353@qq.com</a> |
+                GitHub: <a href="https://github.com/noobGuaTai/" target="_blank">noobGuaTai</a>
+            </p>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">我的项目</h2>
+        <div class="projects">
+            <div class="project-card">
+                <div class="img-container"><img src="image/BubbleBattleArtist.png" alt="泡泡战斗艺术家"></div>
+                <div class="project-card-content">
+                    <h3>《泡泡战斗艺术家》</h3>
+                    <p>2025 GlobalGameJam&2025开拓芯比赛项目<br>
+                        2D横版平台跳跃游戏，操控泡泡越过障碍，战胜敌人，达到终点</p>
+                    <div class="project-actions">
+                        <button class="btn-video" data-video-src="videos/泡泡战斗艺术家.mp4"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/AI竞技场.png" alt="AI竞技场"></div>
+                <div class="project-card-content">
+                    <h3>《AI竞技场》</h3>
+                    <p>2D横版AI对战游戏，通过Socket实现Unity客户端与外部Python AI模型实时交互，实现智能体对战。</p>
+                    <div class="project-actions">
+                        <button class="btn-video" data-video-src="videos/AI竞技场.mp4"
+                            data-video-type="local">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="ue5/regulus.jpeg" alt="Image Gallery"></div>
+                <div class="project-card-content">
+                    <h3>UE5 卡通渲染</h3>
+                    <p>使用VRM4U、KawaiiPhysics插件实现。</p>
+                    <!-- <div class="project-actions">
+                                                <button class="btn-gallery" data-images="ue5/regulus.jpeg">查看图片</button>
+                                            </div> -->
+                    <div class="project-actions">
+                        <button class="btn-video" data-video-src="videos/UE5.mp4" data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/UE5_3C.png" alt="Image Gallery"></div>
+                <div class="project-card-content">
+                    <h3>UE5 3C系统+仿鬼泣5相机系统</h3>
+                    <p>通过对动画序列的通知实现预输入处理、动画的播放、连击的释放；使用蓝图实现相机的控制</p>
+                    <!-- <div class="project-actions">
+                                                            <button class="btn-gallery" data-images="ue5/regulus.jpeg">查看图片</button>
+                                                        </div> -->
+                    <div class="project-actions">
+                        <button class="btn-video" data-video-src="videos/UE5_3C.mp4"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/Wandering Code.png" alt="Wandering Code"></div>
+                <div class="project-card-content">
+
+                    <h3>《Wandering Code》</h3>
+                    <p>2025 CiGA GameJam比赛项目<br>
+                        半夜刚赶完论文后打开vscode后发现眼前熟悉的代码活了起来，于是我变身成黄豆人穿越到代码世界进行了一次奇幻冒险。</p>
+                    <div class="project-actions">
+                        <button class="btn-video"
+                            data-video-src="https://player.bilibili.com/player.html?isOutside=true&aid=114767263958383&bvid=BV17U3wzmEFS&cid=30764172898&p=1"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/壹步之遥.png" alt="壹步之遥"></div>
+                <div class="project-card-content">
+
+                    <h3>《壹步之遥》</h3>
+                    <p>2025 萌芽GameJam比赛项目<br>
+                        玩家操纵的角色是一名身经百战盲人杀手，需要聆听脚步确定场景中各种人物的位置，为确定目标人物需要结合视觉以外的多重感官，利用环境与各种道具完成刺杀、劫持、营救、保护等艰难的任务</p>
+                    <div class="project-actions">
+                        <button class="btn-video" data-video-src="videos/壹步之遥.mp4"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/美梦中学.png" alt="美梦中学"></div>
+                <div class="project-card-content">
+                    <h3>《美梦中学2024-2025年度秋季学期理综期末考试》</h3>
+
+                    <p>2024吉比特GameJam比赛项目<br>
+                        你是美梦中学一名高二即将升高三的学生。这天，在期末复习课上，你有一个朋友李华因为昨晚通宵游玩一款叫做“美梦中学2024-2025年度秋季学期理综期末考试”的弹幕射击游戏，而昏昏欲睡。你要进入梦中击败缠绕他（你）的梦魇，守护你朋友的美梦，让他（你）安眠到下课。
+                    </p>
+                    <div class="project-actions">
+                        <button class="btn-video"
+                            data-video-src="https://player.bilibili.com/player.html?isOutside=true&aid=113791450743451&bvid=BV1cMrhYPEDv&cid=27760331478&p=1"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/Next20S.png" alt="Next 20 S"></div>
+                <div class="project-card-content">
+                    <h3>《Next 20 S》</h3>
+
+                    <p>2024CiGAGameJam比赛项目<br>
+                        类吸血鬼幸存者游戏，合理运用移动与射击，操控主角生存到最后</p>
+                    <div class="project-actions">
+                        <button class="btn-video"
+                            data-video-src="https://player.bilibili.com/player.html?isOutside=true&aid=112744384694337&bvid=BV1GchDePEsC&cid=500001608113282&p=1"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container"><img src="image/TakeTogether.png" alt="Take Together"></div>
+                <div class="project-card-content">
+                    <h3>《Take Together》</h3>
+                    <p>支持双人联机的类银河恶魔城游戏，包含程序化生成的关卡和多样的敌人AI。</p>
+                    <div class="project-actions">
+                        <button class="btn-video" data-video-src="videos/TakeTogether.mp4"
+                            data-video-type="iframe">播放视频</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeVideoModal">&times;</span>
+            <div id="videoPlayerContainer">
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="galleryModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeGalleryModal">&times;</span>
+            <img src="" id="galleryImage" style="width: 100%; height: auto; max-height: 80vh; object-fit: contain;">
+            <a class="prev" id="prevImage">&#10094;</a>
+            <a class="next" id="nextImage">&#10095;</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+
+        </div>
+    </footer>
+
+
+    <script>
+        const videoModal = document.getElementById('videoModal');
+        const videoPlayerContainer = document.getElementById('videoPlayerContainer');
+        const closeVideoModalBtn = document.getElementById('closeVideoModal');
+        const videoButtons = document.querySelectorAll('.btn-video');
+
+        videoButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const videoSrc = button.getAttribute('data-video-src');
+                const videoType = button.getAttribute('data-video-type');
+                videoPlayerContainer.innerHTML = '';
+
+                if (videoType === 'iframe') {
+                    const iframe = document.createElement('iframe');
+                    iframe.setAttribute('src', videoSrc + (videoSrc.includes('youtube.com') ? '?autoplay=1' : ''));
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                    iframe.setAttribute('allowfullscreen', '');
+                    videoPlayerContainer.appendChild(iframe);
+                } else if (videoType === 'local') {
+                    const video = document.createElement('video');
+                    video.setAttribute('src', videoSrc);
+                    video.setAttribute('controls', '');
+                    video.setAttribute('autoplay', '');
+                    video.setAttribute('playsinline', '');
+                    videoPlayerContainer.appendChild(video);
+                }
+                videoModal.classList.add('active');
+            });
+        });
+
+        function closeModal() {
+            videoModal.classList.remove('active');
+            videoPlayerContainer.innerHTML = '';
+        }
+
+        closeVideoModalBtn.addEventListener('click', closeModal);
+
+        videoModal.addEventListener('click', (event) => {
+            if (event.target === videoModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && videoModal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        const galleryModal = document.getElementById('galleryModal');
+        const closeGalleryModalBtn = document.getElementById('closeGalleryModal');
+        const galleryImage = document.getElementById('galleryImage');
+        const prevImageBtn = document.getElementById('prevImage');
+        const nextImageBtn = document.getElementById('nextImage');
+        const galleryButtons = document.querySelectorAll('.btn-gallery');
+
+        let currentImageIndex = 0;
+        let images = [];
+
+        galleryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const imagesAttr = button.getAttribute('data-images');
+                images = imagesAttr.split(',');
+                currentImageIndex = 0;
+                updateGalleryImage();
+                galleryModal.classList.add('active');
+            });
+        });
+
+        function updateGalleryImage() {
+            galleryImage.src = images[currentImageIndex];
+        }
+
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateGalleryImage();
+        }
+
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateGalleryImage();
+        }
+
+        nextImageBtn.addEventListener('click', showNextImage);
+        prevImageBtn.addEventListener('click', showPrevImage);
+
+        function closeGalleryModal() {
+            galleryModal.classList.remove('active');
+        }
+
+        closeGalleryModalBtn.addEventListener('click', closeGalleryModal);
+
+        galleryModal.addEventListener('click', (event) => {
+            if (event.target === galleryModal) {
+                closeGalleryModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && galleryModal.classList.contains('active')) {
+                closeGalleryModal();
+            }
+            if (galleryModal.classList.contains('active')) {
+                if (event.key === 'ArrowRight') {
+                    showNextImage();
+                } else if (event.key === 'ArrowLeft') {
+                    showPrevImage();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
